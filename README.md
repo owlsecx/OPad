@@ -19,6 +19,8 @@ secure OTP key generation · Vernam XOR encrypt/decrypt · entropy analysis · k
 
 ---
 
+> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
+
 > ⚠️ **A one-time pad is only secure if the key is truly random, as long as the
 > message, kept secret, and used once.** Reusing a pad or using a non-random key
 > breaks the cipher completely. Treat generated keys as top secret.
@@ -52,6 +54,12 @@ place — with loud reminders about the rules that make a pad secure.
 - **Multi-format I/O** — hex / base64 / raw; **hex dump** viewer
 - Output-directory selection, clipboard support, session stats
 - Interactive menu TUI and a non-interactive CLI (`--genkey`, `--analyze`)
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
