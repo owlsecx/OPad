@@ -1,91 +1,89 @@
-# 🦉 OPad
+<h1 align="center">🦉 OPad</h1>
+
+<p align="center"><b>One-Time Pad &amp; Vernam Cipher</b><br/>
+secure OTP key generation · Vernam XOR encrypt/decrypt · entropy analysis · key splitting · multi-format I/O</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OCipher-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OCipher-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OPad** — One-Time Pad & Vernam Cipher
+<p align="center">
+  <a href="https://github.com/owlsecx/OPad/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **A one-time pad is only secure if the key is truly random, as long as the
+> message, kept secret, and used once.** Reusing a pad or using a non-random key
+> breaks the cipher completely. Treat generated keys as top secret.
 
 ## 📌 Overview
 
-OPad implements one-time pad / Vernam XOR cryptography: generate CSPRNG OTP keys, encrypt/decrypt text or files, analyse key entropy, and support multi-format I/O. CLI helpers generate N random key bytes (hex or base64) and analyse a key file's entropy/quality as JSON. Correct OTP use requires a random, secret, never-reused key at least as long as the message.
+> 🔓 Fully open source (GNU GPL-3.0) · pure Python standard library · no runtime dependencies.
 
----
+OPad is a **one-time pad** toolkit. It generates cryptographically secure OTP
+keys (via `secrets`), encrypts and decrypts text and files with the **Vernam XOR
+cipher**, and analyses key quality — Shannon **entropy**, chi-squared test and a
+quality verdict. It also does **key splitting / reconstruction**, multi-format
+I/O (hex / base64 / raw), a **hex dump** viewer, session statistics,
+output-directory selection and clipboard support. Runs as an interactive menu or
+a non-interactive CLI.
+
+## 💭 Why I built this
+
+The one-time pad is the only provably unbreakable cipher — and the easiest to get
+wrong. I wanted a tool that makes the right thing easy: generate a genuinely
+random key with `secrets`, prove its quality with entropy and chi-squared, XOR
+exactly once, and keep text and file workflows and key-splitting all in one
+place — with loud reminders about the rules that make a pad secure.
 
 ## ✨ Features
 
-- Generate cryptographically secure OTP key bytes via CSPRNG (`--genkey N`)
-- Output encoding for generated keys: hex or base64 (`--format`)
-- Analyse a key file's entropy/quality and print JSON (`--analyze`)
-- Vernam XOR encrypt/decrypt for text and files in the interactive workflow
-- Key entropy analysis (Shannon, chi-squared) and XOR secret sharing helpers
-- HMAC-SHA256 integrity tags and clipboard / output-directory support in the full UI
+- **Key generation** — cryptographically secure (`secrets`), any length
+- **Vernam XOR** encrypt / decrypt for **text and files**
+- **Key analysis** — Shannon entropy, chi-squared, quality verdict
+- **Key splitting / reconstruction**
+- **Multi-format I/O** — hex / base64 / raw; **hex dump** viewer
+- Output-directory selection, clipboard support, session stats
+- Interactive menu TUI and a non-interactive CLI (`--genkey`, `--analyze`)
 
----
+## 📥 Install
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+```bash
+git clone https://github.com/owlsecx/OPad.git
+cd OPad
+pip install .          # installs the `OPad` command
+# or: python3 -m opad
+```
 
 ## 🚀 Usage
 
 ```bash
-./OPad --genkey 32 --format hex
-./OPad --genkey 64 --format b64
-./OPad --analyze key.bin
-./OPad --help
+OPad                                   # interactive menu
+OPad --genkey 256 --format hex          # generate 256 random bytes (hex)
+OPad --genkey 64 --format b64           # base64 output
+OPad --analyze key.bin                  # entropy / quality as JSON
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`opad/`): `colour_design_system`, `identity_constants`,
+`input_helpers`, `output_dir`, `banner`, `entropy_stats`, `otp_core`,
+`encode_decode`, `hexdump`, `clipboard`, `save_format`, the action modules
+(`action_generate`, `action_encrypt`, `action_decrypt`, `action_key_analysis`,
+`action_key_split`, `action_file_crypt`), `session_stats`, `help_screen`,
+`main_menu`, `cli_mode` and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OPad --help   # watch every network call
-firejail --net=none ./OPad --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).

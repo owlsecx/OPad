@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OPad
+GenericName=One-Time Pad & Vernam Cipher
+Comment=One-time pad & Vernam XOR cipher — secure OTP key generation, text/file encrypt-decrypt, key entropy analysis, key splitting, multi-format I/O
+Exec=x-terminal-emulator -e bash -c "OPad; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OCipher;
+Keywords=OPad;owlsec;otp;one-time-pad;vernam;xor;cipher;encryption;
+StartupNotify=true

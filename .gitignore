@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# OPad output (keys / ciphertext — never commit)
+opad_output/
+*.otp
+*.key
+
+# compiled binary
+OPad
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
