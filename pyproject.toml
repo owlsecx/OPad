@@ -8,7 +8,7 @@ version = "1.0"
 description = "One-Time Pad & Vernam cipher — generate cryptographically secure one-time-pad keys and encrypt / decrypt text and files with the Vernam XOR cipher, with key entropy analysis, key splitting / reconstruction, multi-format I/O, hex dump, session stats, output-directory selection and clipboard support"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["otp", "one-time-pad", "vernam", "xor", "cipher", "encryption", "owlsec"]
 classifiers = [
