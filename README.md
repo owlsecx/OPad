@@ -8,18 +8,12 @@ secure OTP key generation · Vernam XOR encrypt/decrypt · entropy analysis · k
   <img src="https://img.shields.io/badge/Category-OCipher-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OCipher"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
-<p align="center">
-  <a href="https://github.com/owlsecx/OPad/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
-  <a href="https://owlsec.org"><b>owlsec.org</b></a>
-</p>
+<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
 
 ---
-
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
 
 > ⚠️ **A one-time pad is only secure if the key is truly random, as long as the
 > message, kept secret, and used once.** Reusing a pad or using a non-random key
@@ -54,12 +48,8 @@ place — with loud reminders about the rules that make a pad secure.
 - **Multi-format I/O** — hex / base64 / raw; **hex dump** viewer
 - Output-directory selection, clipboard support, session stats
 - Interactive menu TUI and a non-interactive CLI (`--genkey`, `--analyze`)
-
-## ⚙️ Requirements
-
-- **Linux**
-- Prebuilt binary: nothing else needed
-- From source: Python 3.8+, standard library only
+- **Scriptable Vernam crypt** — `--encrypt FILE --key FILE` / `--decrypt FILE --key FILE`
+  (with `--out` and `--format hex|b64|raw`) to XOR files against a one-time pad
 
 ## 📥 Install
 

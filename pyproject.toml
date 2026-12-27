@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opad"
-version = "1.0"
+version = "2.0.0"
 description = "One-Time Pad & Vernam cipher — generate cryptographically secure one-time-pad keys and encrypt / decrypt text and files with the Vernam XOR cipher, with key entropy analysis, key splitting / reconstruction, multi-format I/O, hex dump, session stats, output-directory selection and clipboard support"
 readme = "README.md"
 requires-python = ">=3.8"
